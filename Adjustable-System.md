@@ -53,6 +53,8 @@ public class PidSubsystem extends Subsystem {
 }
 ```
 
+However, this periodic updating sends a LOT of frames over the CAN bus and should **NOT** be used in competition code as it will overload the bus.
+
 ## Using Telemetry Values
 
 A _telemetry_ value is a value where the value on the robot takes precedence over the value on the SmartDashboard/Shuffleboard and can be used to report the values of variables in robot code. Telemetry values are changed within robot code, and as such can be used to report things like algorithm variables. Telemetry values must be public `int`, `double`, `boolean`, `String`, or `Sendable` fields. `Sendable` is an interface implemented by most WPILib classes such as `PowerDistributionPanel` signifying that it can be placed on the SmartDashboard/Shuffleboard. To mark a field as a telemetry value, simply annotate it with `@Telemetry` and add the class to the AdjustableManager.
